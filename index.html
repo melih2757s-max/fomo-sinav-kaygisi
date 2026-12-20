@@ -25,10 +25,10 @@
       <button class="nav-toggle" id="navToggle" aria-label="Menüyü Aç/Kapat">Menü</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#ozet">Proje Özeti</a></li>
-        <li><a href="#amac-yontem">Amaç &amp; Yöntem</a></li>
+        <li><a href="#oz-duzenleme" class="nav-pill-accent">Öz-Düzenleme</a></li>
         <li><a href="#bulgular">İnteraktif Bulgular</a></li>
-        <li><a href="#oz-duzenleme">Öz-Düzenleme</a></li>
         <li><a href="#jomo">JOMO Afişi</a></li>
+        <li><a href="#amac-yontem">Amaç &amp; Yöntem</a></li>
         <li><a href="#paydaslar">Veli &amp; PDR</a></li>
         <li><a href="#kaynakca">Kaynakça</a></li>
       </ul>
@@ -45,8 +45,8 @@
           9–12. sınıflardan 319 gönüllü lise öğrencisiyle yürütülen çalışma, sürekli toplam puanlar üzerinden FOMO ile sınav kaygısı arasında orta düzeyde, pozitif ve anlamlı bir ilişki olduğunu ortaya koymaktadır. Bu platform, bulguları öğrenci, veli ve eğitimcilere dijital öz-düzenleme ve farkındalık amacıyla sunmak üzere tasarlanmıştır.
         </p>
         <div class="hero-actions">
-          <a href="#bulgular" class="btn btn-primary">İnteraktif Bulguları İncele</a>
-          <a href="#oz-duzenleme" class="btn btn-secondary">Dijital Öz-Düzenleme Aracı</a>
+          <a href="#oz-duzenleme" class="btn btn-primary">Dijital Öz-Düzenleme Aracı</a>
+          <a href="#bulgular" class="btn btn-secondary">İnteraktif Bulguları İncele</a>
           <a href="#jomo" class="btn btn-secondary">JOMO'nun Kuralları</a>
         </div>
         <div class="trust-strip">
@@ -86,6 +86,80 @@
             <span class="badge badge-sig" style="font-size:0.86rem; padding:6px 12px;">Westside α = 0,829</span>
             <span class="badge badge-sig" style="font-size:0.86rem; padding:6px 12px;">FOMO (S26 ters) α = 0,854</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÖNE ÇIKAN BÖLÜM: İnteraktif Dijital Farkındalık ve Öz-Düzenleme Aracı -->
+  <section class="section section-spotlight" id="oz-duzenleme">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Öne Çıkan Etkileşimli Araç • Etik &amp; Anonim</div>
+        <h2>Dijital Alışkanlık ve Sınav Hazırlığı Öz-Düzenleme Aracı</h2>
+        <p>Günlük dijital alışkanlıklarını ve sınav dönemindeki deneyimlerini sürekli 1–5 ölçeğinde değerlendir; kategorik etiketleme olmadan, yalnızca araştırma bulgularına dayalı kişisel öz-düzenleme adımları oluştur.</p>
+      </div>
+
+      <div class="amber-box" style="margin-bottom:24px;">
+        <strong>Etik ve Gizlilik Beyanı:</strong> Bu araç yalnızca farkındalık ve öz-düzenleme önerileri sunmak amacıyla tarayıcınızda çalışır. Hiçbir kişisel veri toplamaz veya kaydetmez; tıbbi/klinik tanı koymaz ve "düşük/orta/yüksek" gibi kategorik etiketleme yapmaz.
+      </div>
+
+      <div class="tool-grid">
+        <div class="card card-elevated">
+          <h3 style="margin-bottom:18px;">Günlük Alışkanlıklarını İşaretle (1 = Nadiren • 5 = Sıklıkla)</h3>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-notif">Ders çalışırken bildirimleri/mesajları kontrol etme isteğim</label>
+              <span class="slider-val" id="val-notif">3 / 5</span>
+            </div>
+            <input type="range" id="sl-notif" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-night">Akşam 19.00 sonrası veya uyku öncesi ekranda kalma sürem</label>
+              <span class="slider-val" id="val-night">3 / 5</span>
+            </div>
+            <input type="range" id="sl-night" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-postexam">Sınav sonrası "yeterince iyi yapamadım mı?" düşüncesi (WS11)</label>
+              <span class="slider-val" id="val-postexam">4 / 5</span>
+            </div>
+            <input type="range" id="sl-postexam" min="1" max="5" value="4" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-recall">Çalıştığım konuları sınavda unutma veya yanlış yapma kaygısı (WS2/WS3)</label>
+              <span class="slider-val" id="val-recall">3 / 5</span>
+            </div>
+            <input type="range" id="sl-recall" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item" style="margin-bottom:6px;">
+            <div class="slider-head">
+              <label for="sl-social">Sosyal medyada gündemi/arkadaşları kaçırma tedirginliği</label>
+              <span class="slider-val" id="val-social">3 / 5</span>
+            </div>
+            <input type="range" id="sl-social" min="1" max="5" value="3" />
+          </div>
+
+          <div class="tool-actions">
+            <button type="button" class="pill-btn" id="resetSlidersBtn">Seçimleri Sıfırla</button>
+            <button type="button" class="pill-btn active" id="toggleAllTipsBtn">Öncelikli 3 Öneri</button>
+          </div>
+        </div>
+
+        <div class="feedback-panel" aria-live="polite">
+          <span class="badge badge-sig" style="margin-bottom:10px;">Etiketlemesiz Öz-Düzenleme Planı</span>
+          <h3 style="margin:0 0 8px; color:var(--navy);">Senin İçin Öne Çıkan Odak Alanları</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Sürekli puan dağılımına göre (WS11, WS2, WS3 ve JOMO yaklaşımıyla uyumlu) uygulanabilir adımlar:</p>
+          <div class="mini-profile" id="miniProfile"></div>
+          <ul class="tip-list" id="tipsOutput"></ul>
         </div>
       </div>
     </div>
@@ -323,9 +397,6 @@
             </div>
           </div>
           <div class="svg-stage" id="itemsStage"></div>
-          <div class="note-box" id="itemNoteBox">
-            <strong>Sınav Kaygısı Madde Örüntüsü:</strong> En yüksek ortalamalar <strong>WS11</strong> (3,71 ± 1,15 — sınav sonrası değerlendirme endişesi), <strong>WS2</strong> (3,30 ± 1,25 — unutma endişesi) ve <strong>WS3</strong> (3,28 ± 1,21 — yanlış yapıyorum düşüncesi); en düşük ortalama ise <strong>WS4</strong> (2,08 ± 1,27 — dersten kalma düşüncesi) maddesindedir.
-          </div>
         </div>
       </div>
 
@@ -359,74 +430,6 @@
           <div class="note-box" id="usageNoteBox">
             <strong>Bonferroni Düzeltmesi (α = 0,05 / 4 = 0,0125):</strong> FOMO puanları açısından <strong>S3</strong> (<em>p</em> = 0,001), <strong>S4</strong> (<em>p</em> &lt; 0,001) ve <strong>S5</strong> (<em>p</em> &lt; 0,001) grupları Bonferroni sonrasında anlamlı farklılık göstermektedir; <strong>S2</strong> (<em>p</em> = 0,045) ise Bonferroni sınırında anlamlılığını korumamıştır. <em>Not: S2'nin tek başına grup karşılaştırmasında anlamlı çıkmaması ile çoklu regresyon modelinde diğer değişkenlerle birlikte yer alması farklı analiz düzeyleridir.</em>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- İnteraktif Dijital Farkındalık ve Öz-Düzenleme Aracı -->
-  <section class="section" id="oz-duzenleme">
-    <div class="container">
-      <div class="section-head">
-        <div class="section-tag">Öğrenci Öz-Düzenleme Aracı • Etik &amp; Anonim</div>
-        <h2>Dijital Alışkanlık ve Sınav Hazırlığı Farkındalık Kontrolü</h2>
-        <p>Günlük alışkanlıklarınıza göre etiketlemeden uzak, uygulanabilir dijital öz-düzenleme ve sınav stratejisi önerileri oluşturun.</p>
-      </div>
-
-      <div class="amber-box" style="margin-bottom:24px;">
-        <strong>Etik ve Gizlilik Beyanı:</strong> Bu araç yalnızca farkındalık ve öz-düzenleme önerileri sunmak amacıyla tarayıcınızda çalışır. Hiçbir kişisel veri toplamaz veya kaydetmez; tıbbi/klinik tanı koymaz ve kategorik etiketleme ("düşük/orta/yüksek" vb.) yapmaz.
-      </div>
-
-      <div class="tool-grid">
-        <div class="card">
-          <h3 style="margin-bottom:18px;">Günlük Alışkanlıklarını İşaretle (1 = Nadiren • 5 = Sıklıkla)</h3>
-
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="sl-notif">Ders çalışırken bildirimleri/mesajları kontrol etme isteğim</label>
-              <span class="slider-val" id="val-notif">3 / 5</span>
-            </div>
-            <input type="range" id="sl-notif" min="1" max="5" value="3" />
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="sl-night">Akşam 19.00 sonrası veya uyku öncesi ekranda kalma sürem</label>
-              <span class="slider-val" id="val-night">3 / 5</span>
-            </div>
-            <input type="range" id="sl-night" min="1" max="5" value="3" />
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="sl-postexam">Sınav sonrası "yeterince iyi yapamadım mı?" düşüncesi (WS11)</label>
-              <span class="slider-val" id="val-postexam">4 / 5</span>
-            </div>
-            <input type="range" id="sl-postexam" min="1" max="5" value="4" />
-          </div>
-
-          <div class="slider-item">
-            <div class="slider-head">
-              <label for="sl-recall">Çalıştığım konuları sınavda unutma veya yanlış yapma kaygısı (WS2/WS3)</label>
-              <span class="slider-val" id="val-recall">3 / 5</span>
-            </div>
-            <input type="range" id="sl-recall" min="1" max="5" value="3" />
-          </div>
-
-          <div class="slider-item" style="margin-bottom:6px;">
-            <div class="slider-head">
-              <label for="sl-social">Sosyal medyada gündemi/arkadaşları kaçırma tedirginliği</label>
-              <span class="slider-val" id="val-social">3 / 5</span>
-            </div>
-            <input type="range" id="sl-social" min="1" max="5" value="3" />
-          </div>
-        </div>
-
-        <div class="feedback-panel" aria-live="polite">
-          <span class="badge badge-sig" style="margin-bottom:10px;">Kişiselleştirilmiş Öz-Düzenleme Önerileri</span>
-          <h3 style="margin:0 0 8px; color:var(--navy);">Senin İçin Öne Çıkan Odak Alanları</h3>
-          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Seçimlerine göre araştırma bulgularıyla (WS11, WS2, WS3 ve JOMO yaklaşımı) uyumlu pratik adımlar:</p>
-          <ul class="tip-list" id="tipsOutput"></ul>
         </div>
       </div>
     </div>
