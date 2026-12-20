@@ -126,76 +126,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. ITEM PROFILES HORIZONTAL BAR CHART (WS1–WS11 & FOMO S6–S26)
-     ------------------------------------------------------------------------ */
-  let activeScale = 'ws';
-
-  function renderItems() {
-    const stage = document.getElementById('itemsStage');
-    const titleEl = document.getElementById('itemChartTitle');
-    stage.innerHTML = '';
-
-    const isWs = activeScale === 'ws';
-    const items = (isWs ? DATA.wsItems : DATA.fomoItems).slice().sort((a, b) => b.mean - a.mean);
-
-    titleEl.textContent = isWs
-      ? 'Westside Sınav Kaygısı Madde Ortalamaları (1–5 Ölçeği)'
-      : 'FOMO Anketi (S6–S26, S26 Ters Kodlu) Madde Ortalamaları (1–5 Ölçeği)';
-
-    const rowH = isWs ? 36 : 29;
-    const leftPad = isWs ? 415 : 150;
-    const pad = { top: 20, right: 86, bottom: 38, left: leftPad };
-    const W = 920;
-    const H = pad.top + pad.bottom + items.length * rowH;
-    const iw = W - pad.left - pad.right;
-    const sx = (v) => pad.left + (v / 5) * iw;
-
-    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': titleEl.textContent });
-
-    // Grid X (0 to 5)
-    for (let v = 0; v <= 5; v++) {
-      const xx = sx(v);
-      svg.appendChild(svgEl('line', {
-        x1: xx, y1: pad.top, x2: xx, y2: H - pad.bottom,
-        stroke: v === 3 ? '#94a3b8' : COLORS.grid,
-        'stroke-dasharray': v === 3 ? '5 3' : '3 3',
-        'stroke-width': v === 3 ? 1.3 : 1
-      }));
-      svg.appendChild(svgEl('text', { x: xx, y: H - 14, 'text-anchor': 'middle', fill: COLORS.muted, 'font-size': 12.5 }, String(v)));
-    }
-
-    items.forEach((it, idx) => {
-      const y = pad.top + idx * rowH;
-      const barH = isWs ? 22 : 19;
-      const by = y + (rowH - barH) / 2;
-      let fill = COLORS.blue;
-      if (idx < 3) fill = COLORS.coral;
-      else if (idx >= items.length - 2) fill = COLORS.teal;
-
-      const labelTxt = isWs ? it.label : it.code;
-      svg.appendChild(svgEl('text', {
-        x: pad.left - 10, y: by + barH * 0.74,
-        'text-anchor': 'end', fill: COLORS.navy, 'font-size': isWs ? 11.8 : 12.5, 'font-weight': idx < 3 ? '700' : '600'
-      }, labelTxt));
-
-      const rect = svgEl('rect', {
-        x: pad.left, y: by, width: Math.max(2, sx(it.mean) - pad.left), height: barH,
-        rx: 5, fill, 'fill-opacity': 0.88, style: 'cursor:pointer;'
-      });
-      rect.addEventListener('mousemove', (e) => showTip(e, `<strong>${labelTxt}</strong><br/>Ortalama: <strong>${it.mean.toFixed(2).replace('.', ',')}</strong> ± ${it.sd.toFixed(2).replace('.', ',')}<br/>Geçerli <em>n</em> = ${it.n}`));
-      rect.addEventListener('mouseleave', hideTip);
-      svg.appendChild(rect);
-
-      svg.appendChild(svgEl('text', {
-        x: sx(it.mean) + 8, y: by + barH * 0.74,
-        fill: COLORS.navy, 'font-size': 12, 'font-weight': '700'
-      }, `${it.mean.toFixed(2).replace('.', ',')} (±${it.sd.toFixed(2).replace('.', ',')})`));
-    });
-
-    stage.appendChild(svg);
-  }
-
-  /* ------------------------------------------------------------------------
      3. GRADE COMPARISONS (9–12) SIDE-BY-SIDE PANELS
      ------------------------------------------------------------------------ */
   function renderGrades() {
@@ -364,15 +294,6 @@
     });
   });
 
-  document.querySelectorAll('#itemScaleGroup .pill-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#itemScaleGroup .pill-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeScale = btn.dataset.scale;
-      renderItems();
-    });
-  });
-
   document.querySelectorAll('#usageSelectGroup .pill-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#usageSelectGroup .pill-btn').forEach((b) => b.classList.remove('active'));
@@ -437,7 +358,6 @@
 
   // Initial renders
   renderScatter();
-  renderItems();
   renderGrades();
   renderUsage();
   updateSelfReg();
