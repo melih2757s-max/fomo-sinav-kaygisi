@@ -133,7 +133,6 @@
   function renderItems() {
     const stage = document.getElementById('itemsStage');
     const titleEl = document.getElementById('itemChartTitle');
-    const noteEl = document.getElementById('itemNoteBox');
     stage.innerHTML = '';
 
     const isWs = activeScale === 'ws';
@@ -143,13 +142,9 @@
       ? 'Westside Sınav Kaygısı Madde Ortalamaları (1–5 Ölçeği, Yüksek → Düşük)'
       : 'FOMO Anketi (S6–S26, S26 Ters Kodlu) Madde Ortalamaları (1–5 Ölçeği)';
 
-    noteEl.innerHTML = isWs
-      ? '<strong>Sınav Kaygısı Madde Örüntüsü:</strong> En yüksek ortalamalar <strong>WS11</strong> (3,71 ± 1,15), <strong>WS2</strong> (3,30 ± 1,25) ve <strong>WS3</strong> (3,28 ± 1,21); en düşük ortalama <strong>WS4</strong> (2,08 ± 1,27) maddesindedir.'
-      : '<strong>FOMO Madde Örüntüsü:</strong> En yüksek ortalamalar <strong>S16</strong> (3,88 ± 1,09), <strong>S15</strong> (3,83 ± 1,09) ve <strong>S18</strong> (3,72 ± 1,19); en düşük ortalamalar <strong>S21</strong> (2,04 ± 1,02) ve <strong>S11</strong> (2,11 ± 1,11) maddelerindedir.';
-
-    const rowH = isWs ? 34 : 26;
-    const leftPad = isWs ? 345 : 130;
-    const pad = { top: 20, right: 70, bottom: 38, left: leftPad };
+    const rowH = isWs ? 36 : 29;
+    const leftPad = isWs ? 345 : 140;
+    const pad = { top: 20, right: 86, bottom: 38, left: leftPad };
     const W = 860;
     const H = pad.top + pad.bottom + items.length * rowH;
     const iw = W - pad.left - pad.right;
@@ -166,12 +161,12 @@
         'stroke-dasharray': v === 3 ? '5 3' : '3 3',
         'stroke-width': v === 3 ? 1.3 : 1
       }));
-      svg.appendChild(svgEl('text', { x: xx, y: H - 14, 'text-anchor': 'middle', fill: COLORS.muted, 'font-size': 11.5 }, String(v)));
+      svg.appendChild(svgEl('text', { x: xx, y: H - 14, 'text-anchor': 'middle', fill: COLORS.muted, 'font-size': 12.5 }, String(v)));
     }
 
     items.forEach((it, idx) => {
       const y = pad.top + idx * rowH;
-      const barH = isWs ? 21 : 17;
+      const barH = isWs ? 22 : 19;
       const by = y + (rowH - barH) / 2;
       let fill = COLORS.blue;
       if (idx < 3) fill = COLORS.coral;
@@ -179,8 +174,8 @@
 
       const labelTxt = isWs ? it.label : it.code;
       svg.appendChild(svgEl('text', {
-        x: pad.left - 10, y: by + barH * 0.72,
-        'text-anchor': 'end', fill: COLORS.navy, 'font-size': isWs ? 11.2 : 11.5, 'font-weight': idx < 3 ? '700' : '500'
+        x: pad.left - 10, y: by + barH * 0.74,
+        'text-anchor': 'end', fill: COLORS.navy, 'font-size': isWs ? 11.8 : 12.5, 'font-weight': idx < 3 ? '700' : '600'
       }, labelTxt));
 
       const rect = svgEl('rect', {
@@ -192,8 +187,8 @@
       svg.appendChild(rect);
 
       svg.appendChild(svgEl('text', {
-        x: sx(it.mean) + 8, y: by + barH * 0.72,
-        fill: COLORS.navy, 'font-size': 11.2, 'font-weight': '700'
+        x: sx(it.mean) + 8, y: by + barH * 0.74,
+        fill: COLORS.navy, 'font-size': 12, 'font-weight': '700'
       }, `${it.mean.toFixed(2).replace('.', ',')} (±${it.sd.toFixed(2).replace('.', ',')})`));
     });
 
@@ -307,12 +302,14 @@
      5. NON-DIAGNOSTIC DIGITAL SELF-REGULATION TOOL
      ------------------------------------------------------------------------ */
   const sliders = [
-    { id: 'sl-notif', out: 'val-notif', title: 'Bildirim Yönetimi & Çalışma Bloğu', tip: 'Ders çalışırken telefonu farklı bir odada veya "Rahatsız Etme" modunda tutarak 25–30 dakikalık kesintisiz odaklanma blokları uygula.' },
-    { id: 'sl-night', out: 'val-night', title: 'Akşam JOMO Rutini (19.00–07.00)', tip: 'JOMO farkındalık önerisindeki gibi akşam belirli bir saatten sonra sosyal medya ve mesajlaşma uygulamalarına ara vererek uyku ve zihin dinlenmesini destekle.' },
-    { id: 'sl-postexam', out: 'val-postexam', title: 'Sınav Sonrası Ruminasyonu Azaltma (WS11)', tip: 'Araştırmada en yüksek ortalama WS11 maddesinde görüldü. Sınav bittikten sonra soruları tekrar tekrar tartışmak yerine kısa bir dinlenme molasıyla bir sonraki hedefe geç.' },
-    { id: 'sl-recall', out: 'val-recall', title: 'Aktif Geri Çağırma & Bilişsel Yeniden Yapılandırma (WS2/WS3)', tip: 'Konuyu yalnızca okuyarak değil kendi cümlelerinle özetleyerek ve deneme pratiğiyle çalışmak, sınav anında "unutacağım/yanlış yapıyorum" düşüncelerini zayıflatır.' },
-    { id: 'sl-social', out: 'val-social', title: 'Sosyal Karşılaştırmayı Fark Etme (FOMO → JOMO)', tip: 'Başkalarının seçilmiş anlarını takip etme baskısı yerine kendi çalışma tempona odaklan; planlı kısa dijital molalarla denge kur.' }
+    { id: 'sl-notif', out: 'val-notif', short: 'Bildirim Kontrolü', title: 'Bildirim Yönetimi & Çalışma Bloğu', tip: 'Ders çalışırken telefonu farklı bir odada veya "Rahatsız Etme" modunda tutarak 25–30 dakikalık kesintisiz odaklanma blokları uygula.', keep: 'Ders çalışırken bildirimleri kontrol altında tutabiliyorsun; mevcut odaklanma rutinini korumaya devam et.' },
+    { id: 'sl-night', out: 'val-night', short: 'Akşam Ekranı', title: 'Akşam JOMO Rutini (19.00–07.00)', tip: 'JOMO farkındalık önerisindeki gibi akşam belirli bir saatten sonra sosyal medya ve mesajlaşma uygulamalarına ara vererek uyku ve zihin dinlenmesini destekle.', keep: 'Akşam ve uyku öncesi ekran sınırın dengeli görünüyor; bu rutin uyku kaliteni ve ertesi günkü dikkatini destekler.' },
+    { id: 'sl-postexam', out: 'val-postexam', short: 'Sınav Sonrası (WS11)', title: 'Sınav Sonrası Ruminasyonu Azaltma (WS11)', tip: 'Araştırmada en yüksek ortalama WS11 maddesinde görüldü. Sınav bittikten sonra soruları tekrar tekrar tartışmak yerine kısa bir dinlenme molasıyla bir sonraki hedefe geç.', keep: 'Sınav sonrasında süreci geride bırakabiliyorsun; bu yaklaşım zihinsel yorgunluğu azaltmada oldukça etkilidir.' },
+    { id: 'sl-recall', out: 'val-recall', short: 'Hatırlama (WS2/WS3)', title: 'Aktif Geri Çağırma & Bilişsel Yeniden Yapılandırma (WS2/WS3)', tip: 'Konuyu yalnızca okuyarak değil kendi cümlelerinle özetleyerek ve deneme pratiğiyle çalışmak, sınav anında "unutacağım/yanlış yapıyorum" düşüncelerini zayıflatır.', keep: 'Sınav anında hatırlama ve kendine güven konusunda dengeli bir akışın var; düzenli tekrar pratiğini sürdürebilirsin.' },
+    { id: 'sl-social', out: 'val-social', short: 'Gündem / FOMO', title: 'Sosyal Karşılaştırmayı Fark Etme (FOMO → JOMO)', tip: 'Başkalarının seçilmiş anlarını takip etme baskısı yerine kendi çalışma tempona odaklan; planlı kısa dijital molalarla denge kur.', keep: 'Sosyal medyadaki akışı kaçırma baskısından büyük ölçüde bağımsız kalabiliyorsun; JOMO dengeni sürdür.' }
   ];
+
+  let showAllTips = false;
 
   function updateSelfReg() {
     const scored = sliders.map((s) => {
@@ -321,13 +318,26 @@
       return { ...s, val };
     });
 
-    // Prioritize top 3 areas where the user chose higher frequency (no clinical/diagnostic label!)
-    const top = scored.slice().sort((a, b) => b.val - a.val).slice(0, 3);
+    // Continuous 5-area visual profile (no categorical low/medium/high labels!)
+    const mini = document.getElementById('miniProfile');
+    if (mini) {
+      mini.innerHTML = scored.map((s) => `
+        <div class="mini-row">
+          <span>${s.short}</span>
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${(s.val / 5) * 100}%"></div></div>
+          <strong style="text-align:right; color:var(--navy);">${s.val}/5</strong>
+        </div>
+      `).join('');
+    }
+
+    const sorted = scored.slice().sort((a, b) => b.val - a.val);
+    const displayed = showAllTips ? sorted : sorted.slice(0, 3);
     const list = document.getElementById('tipsOutput');
     list.innerHTML = '';
-    top.forEach((item) => {
+    displayed.forEach((item) => {
       const li = document.createElement('li');
-      li.innerHTML = `<strong>${item.title}</strong>${item.tip}`;
+      const body = item.val <= 2 ? item.keep : item.tip;
+      li.innerHTML = `<strong>${item.title} (${item.val}/5)</strong>${body}`;
       list.appendChild(li);
     });
   }
@@ -373,6 +383,23 @@
   });
 
   sliders.forEach((s) => document.getElementById(s.id).addEventListener('input', updateSelfReg));
+
+  const resetBtn = document.getElementById('resetSlidersBtn');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      sliders.forEach((s) => { document.getElementById(s.id).value = 3; });
+      updateSelfReg();
+    });
+  }
+
+  const toggleBtn = document.getElementById('toggleAllTipsBtn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAllTips = !showAllTips;
+      toggleBtn.textContent = showAllTips ? 'Tüm 5 Alan Açık' : 'Öncelikli 3 Öneri';
+      updateSelfReg();
+    });
+  }
 
   // Lightbox
   const lightbox = document.getElementById('lightbox');
