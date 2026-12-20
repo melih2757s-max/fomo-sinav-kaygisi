@@ -147,6 +147,16 @@ a:hover {
   color: var(--navy);
 }
 
+.nav-links a.nav-pill-accent {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.nav-links a.nav-pill-accent:hover {
+  background: var(--teal);
+  color: #fff;
+}
+
 .nav-toggle {
   display: none;
   background: var(--surface-soft);
@@ -351,6 +361,61 @@ a:hover {
   background: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+.section-spotlight {
+  background:
+    radial-gradient(circle at 92% 15%, rgba(23, 126, 120, 0.11) 0%, transparent 45%),
+    radial-gradient(circle at 6% 88%, rgba(31, 67, 109, 0.08) 0%, transparent 45%),
+    linear-gradient(180deg, #eef6f6 0%, #f7f9fb 100%);
+  border-bottom: 1px solid #d4e4e3;
+}
+
+.card-elevated {
+  box-shadow: var(--shadow-md);
+  border-color: #d0e2e0;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.mini-profile {
+  display: grid;
+  gap: 7px;
+  margin: 14px 0 12px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mini-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 34px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.mini-bar-track {
+  height: 7px;
+  background: var(--surface-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--navy-mid) 100%);
+  transition: width 0.2s ease;
 }
 
 .section-head {
@@ -632,6 +697,7 @@ tbody tr:nth-child(even) {
 
 .svg-stage svg {
   width: 100%;
+  min-width: 560px;
   height: auto;
   display: block;
 }
