@@ -139,13 +139,13 @@
     const items = (isWs ? DATA.wsItems : DATA.fomoItems).slice().sort((a, b) => b.mean - a.mean);
 
     titleEl.textContent = isWs
-      ? 'Westside Sınav Kaygısı Madde Ortalamaları (1–5 Ölçeği, Yüksek → Düşük)'
+      ? 'Westside Sınav Kaygısı Madde Ortalamaları (1–5 Ölçeği)'
       : 'FOMO Anketi (S6–S26, S26 Ters Kodlu) Madde Ortalamaları (1–5 Ölçeği)';
 
     const rowH = isWs ? 36 : 29;
-    const leftPad = isWs ? 345 : 140;
+    const leftPad = isWs ? 415 : 150;
     const pad = { top: 20, right: 86, bottom: 38, left: leftPad };
-    const W = 860;
+    const W = 920;
     const H = pad.top + pad.bottom + items.length * rowH;
     const iw = W - pad.left - pad.right;
     const sx = (v) => pad.left + (v / 5) * iw;
