@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FOMO ve Sınav Kaygısı İlişkisi | TÜBİTAK 2204 Araştırma Platformu</title>
+  <meta name="description" content="Lise Öğrencilerinde Gelişmeleri Kaçırma Korkusu (FOMO) ile Sınav Kaygısı Arasındaki İlişki — TÜBİTAK 2204 Araştırma Bulguları, İnteraktif Grafikler ve JOMO Farkındalık Platformu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#ozet" class="brand">
+        <span class="brand-mark">F·S</span>
+        <span class="brand-text">
+          <strong>FOMO &amp; Sınav Kaygısı</strong>
+          <span>TÜBİTAK 2204 Araştırma Platformu</span>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menüyü Aç/Kapat">Menü</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#ozet">Proje Özeti</a></li>
+        <li><a href="#amac-yontem">Amaç &amp; Yöntem</a></li>
+        <li><a href="#bulgular">İnteraktif Bulgular</a></li>
+        <li><a href="#oz-duzenleme">Öz-Düzenleme</a></li>
+        <li><a href="#jomo">JOMO Afişi</a></li>
+        <li><a href="#paydaslar">Veli &amp; PDR</a></li>
+        <li><a href="#kaynakca">Kaynakça</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero / 1. Ana Sayfa & Proje Özeti -->
+  <section class="hero" id="ozet">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">TÜBİTAK 2204 Araştırma Raporu • Nicel İlişkisel Tarama</div>
+        <h1>Lise Öğrencilerinde Gelişmeleri Kaçırma Korkusu (FOMO) ile Sınav Kaygısı Arasındaki İlişki</h1>
+        <p class="hero-lead">
+          9–12. sınıflardan 319 gönüllü lise öğrencisiyle yürütülen çalışma, sürekli toplam puanlar üzerinden FOMO ile sınav kaygısı arasında orta düzeyde, pozitif ve anlamlı bir ilişki olduğunu ortaya koymaktadır. Bu platform, bulguları öğrenci, veli ve eğitimcilere dijital öz-düzenleme ve farkındalık amacıyla sunmak üzere tasarlanmıştır.
+        </p>
+        <div class="hero-actions">
+          <a href="#bulgular" class="btn btn-primary">İnteraktif Bulguları İncele</a>
+          <a href="#oz-duzenleme" class="btn btn-secondary">Dijital Öz-Düzenleme Aracı</a>
+          <a href="#jomo" class="btn btn-secondary">JOMO'nun Kuralları</a>
+        </div>
+        <div class="trust-strip">
+          <span><i class="trust-dot"></i>Kişisel veri toplamaz</span>
+          <span><i class="trust-dot"></i>Tanısal etiketleme yapmaz</span>
+          <span><i class="trust-dot"></i>IBM SPSS Statistics 26 doğrulamalı</span>
+        </div>
+      </div>
+
+      <div class="kpi-panel" aria-label="Temel Araştırma Göstergeleri">
+        <div class="kpi-card">
+          <div class="kpi-label">Katılımcı Sayısı</div>
+          <div class="kpi-value">319</div>
+          <div class="kpi-sub">9–12. sınıf gönüllü lise öğrencisi<br />Ortak analiz <em>N</em> = 308 • Çoklu reg. <em>n</em> = 302</div>
+        </div>
+        <div class="kpi-card teal">
+          <div class="kpi-label">FOMO – Sınav Kaygısı</div>
+          <div class="kpi-value">r = 0,476</div>
+          <div class="kpi-sub">Pearson <em>p</em> &lt; 0,001<br />Spearman <em>r<sub>s</sub></em> = 0,450 (<em>p</em> &lt; 0,001)</div>
+        </div>
+        <div class="kpi-card coral">
+          <div class="kpi-label">Basit Doğrusal Regresyon</div>
+          <div class="kpi-value">%22,7</div>
+          <div class="kpi-sub"><em>R</em>² = 0,227 • <em>F</em>(1, 306) = 89,875<br /><em>p</em> &lt; 0,001 (FOMO → Sınav Kaygısı)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Çoklu Doğrusal Regresyon</div>
+          <div class="kpi-value">%24,7</div>
+          <div class="kpi-sub"><em>R</em>² = 0,247 • <em>F</em>(6, 295) = 16,148<br /><em>p</em> &lt; 0,001 (6 yordayıcı birlikte)</div>
+        </div>
+        <div class="kpi-card teal kpi-wide">
+          <div>
+            <div class="kpi-label" style="margin-bottom:2px;">Ölçek Güvenirliği (Cronbach α)</div>
+            <div class="kpi-sub">Her iki ölçek yüksek iç tutarlılığa sahiptir.</div>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <span class="badge badge-sig" style="font-size:0.86rem; padding:6px 12px;">Westside α = 0,829</span>
+            <span class="badge badge-sig" style="font-size:0.86rem; padding:6px 12px;">FOMO (S26 ters) α = 0,854</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 & 2. Özet Tablo + Amaç ve Kapsam -->
+  <section class="section" id="amac-yontem">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Bölüm 1 &amp; 2 • Amaç ve Kapsam</div>
+        <h2>Araştırmanın Hedefleri ve Özet Göstergeleri</h2>
+        <p>Sınıf düzeyine göre sınav kaygısı (<em>p</em> = 0,512) ve FOMO (<em>p</em> = 0,205) puanlarında anlamlı fark bulunmamıştır; buna karşılık S3, S4 ve S5 dijital kullanım gruplarında FOMO puanları Bonferroni düzeltmesi (α = 0,0125) sonrasında anlamlı farklılık göstermektedir.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:32px;">
+        <div class="card">
+          <span class="card-num">01</span>
+          <h3>Temel Amaç</h3>
+          <p>Lise öğrencilerinin FOMO ve sosyal medya/bildirim kullanım alışkanlıkları ile sınav kaygısı düzeyleri arasındaki ilişkiyi nicel ve analitik yaklaşımla incelemek.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">02</span>
+          <h3>Veri Seti Oluşturma</h3>
+          <p>9, 10, 11 ve 12. sınıf öğrencilerinden gönüllülük ve anonimlik esaslarıyla FOMO Anketi ile Westside Sınav Kaygısı Ölçeği verilerinin toplanması.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">03</span>
+          <h3>İlişki ve Yordayıcılık Analizi</h3>
+          <p>Pearson/Spearman korelasyonları ile basit ve çoklu doğrusal regresyon üzerinden istatistiksel yordama düzeylerinin belirlenmesi.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">04</span>
+          <h3>Grup Karşılaştırmaları</h3>
+          <p>Sınıf düzeyi ve günlük dijital kullanım süreleri/sıklıklarına (S2–S5) göre farklılıkların ANOVA, Kruskal-Wallis ve Bonferroni düzeltmesiyle incelenmesi.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">05</span>
+          <h3>Uygulanabilir Çıktı Geliştirme</h3>
+          <p>Okul PDR birimleri, öğretmenler ve veliler için etiketlemeden uzak, kanıta dayalı dijital öz-düzenleme öneri çerçevesi oluşturulması.</p>
+        </div>
+        <div class="card">
+          <span class="card-num">06</span>
+          <h3>Ar-Ge Niteliği</h3>
+          <p>Dijital alışkanlık ölçümü, FOMO maddeleri ve sınav kaygısı ölçümünü birlikte işleyen analizlerin eğitsel karar destek mekanizmalarına dönüştürülmesi.</p>
+        </div>
+      </div>
+
+      <!-- 3. Yöntem ve Etik Çerçeve -->
+      <div class="section-head" style="margin-top:48px;">
+        <div class="section-tag">Bölüm 3 • Yöntem ve Etik Çerçeve</div>
+        <h2>Desen, Örneklem, Ölçme Araçları ve Etik Güvenceler</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Model ve Örneklem (N = 319)</h3>
+          <p>İlişkisel tarama modeli kapsamında uygun örnekleme ile 15–18 yaş aralığında 319 gönüllü lise öğrencisine ulaşılmıştır.</p>
+          <div class="sample-bar" aria-label="Sınıf düzeyleri dağılımı">
+            <div class="sample-seg-9" style="width:25.4%" title="9. Sınıf: %25,4 (n = 81)"></div>
+            <div class="sample-seg-10" style="width:22.6%" title="10. Sınıf: %22,6 (n = 72)"></div>
+            <div class="sample-seg-11" style="width:28.8%" title="11. Sınıf: %28,8 (n = 92)"></div>
+            <div class="sample-seg-12" style="width:23.2%" title="12. Sınıf: %23,2 (n = 74)"></div>
+          </div>
+          <div class="legend-inline">
+            <span><i class="legend-swatch sample-seg-9"></i>9. Sınıf: %25,4 (<em>n</em> = 81)</span>
+            <span><i class="legend-swatch sample-seg-10"></i>10. Sınıf: %22,6 (<em>n</em> = 72)</span>
+            <span><i class="legend-swatch sample-seg-11"></i>11. Sınıf: %28,8 (<em>n</em> = 92)</span>
+            <span><i class="legend-swatch sample-seg-12"></i>12. Sınıf: %23,2 (<em>n</em> = 74)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Ölçme Araçları</h3>
+          <p style="margin-bottom:10px;">
+            <strong>FOMO Anketi:</strong> Araştırmacılar tarafından geliştirilen dört alt bölümlü (A, B, C, D) form; analizlerde 21 maddelik (S6–S26) küme ve S26 için <code>6 - S26</code> ters kodlama (<code>S26_TERS</code>) uygulanmıştır (Cronbach α = 0,854).
+          </p>
+          <p>
+            <strong>Westside Sınav Kaygısı Ölçeği:</strong> Totan ve Yavuz (2009) uyarlaması ile Totan (2018) geçerlik-güvenirlik çalışmalarına dayanır (11 madde, WS1–WS11; 11–55 kuramsal aralık, gözlenen 11–54; α = 0,829). <strong>Prof. Dr. Tarık Totan'dan yazılı izin alınmıştır.</strong>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Analiz ve Etik Uzman Gözetimi</h3>
+          <p>
+            Tüm istatistiksel analizler <strong>IBM SPSS Statistics 26</strong> ile sürekli toplam puanlar üzerinden yürütülmüş; kategorik sınıflandırma veya tanısal etiketleme yapılmamıştır. Westside puanlama ve yorumlama süreçleri <strong>Psikolog Besim Ogelman</strong> ve <strong>Millî Eğitim bünyesinde çalışan bir PDR uzmanı</strong> rehberliği/gözetimi altında gerçekleştirilmiştir.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>JOMO Etkinliği Metodolojik Notu</h3>
+          <p>
+            Araştırma sürecinde planlanan JOMO (Joy of Missing Out) farkındalık etkinliğine davet edilen <strong>90 öğrenciden 5'inin</strong> gönüllü olarak katılması nedeniyle uygulama deneysel müdahaleye dönüştürülmemiş; bilimsel şeffaflık gereği <strong>ikincil farkındalık girişimi</strong> olarak kaydedilmiştir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. İnteraktif Bulgular Panosu -->
+  <section class="section section-alt" id="bulgular">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Bölüm 4 • İnteraktif Bulgular Panosu</div>
+        <h2>SPSS 26 Doğrulanmış Verileriyle Canlı Grafikler</h2>
+        <p>Aşağıdaki sekmelerden korelasyon/regresyon, madde örüntüleri, sınıf düzeyleri ve Bonferroni düzeltmeli dijital kullanım grubu karşılaştırmalarını etkileşimli olarak inceleyebilirsiniz.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Bulgular Sekmeleri">
+        <button class="tab-btn active" data-tab="tab-scatter" role="tab" aria-selected="true">1. FOMO ↔ Sınav Kaygısı &amp; Regresyon</button>
+        <button class="tab-btn" data-tab="tab-items" role="tab" aria-selected="false">2. Madde Örüntüleri (WS &amp; FOMO)</button>
+        <button class="tab-btn" data-tab="tab-grades" role="tab" aria-selected="false">3. Sınıf Karşılaştırmaları (9–12)</button>
+        <button class="tab-btn" data-tab="tab-usage" role="tab" aria-selected="false">4. Dijital Kullanım (S2–S5 &amp; Bonferroni)</button>
+      </div>
+
+      <!-- TAB 1: Scatter + Regression -->
+      <div class="tab-panel active" id="tab-scatter" role="tabpanel">
+        <div class="chart-card" style="margin-bottom:22px;">
+          <div class="chart-toolbar">
+            <h3>FOMO Toplam Puanı ile Westside Sınav Kaygısı İlişkisi (N = 308)</h3>
+            <div class="pill-group" id="gradeFilterGroup" aria-label="Sınıf Filtresi">
+              <button class="pill-btn active" data-grade="all">Tüm Sınıflar (308)</button>
+              <button class="pill-btn" data-grade="9">9. Sınıf</button>
+              <button class="pill-btn" data-grade="10">10. Sınıf</button>
+              <button class="pill-btn" data-grade="11">11. Sınıf</button>
+              <button class="pill-btn" data-grade="12">12. Sınıf</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="scatterStage"></div>
+          <div class="note-box">
+            <strong>Korelasyon &amp; Basit Regresyon (N = 308):</strong> FOMO (S26 ters) ile Westside Sınav Kaygısı arasında orta düzeyde, pozitif ve anlamlı ilişki bulunmuştur (Pearson <em>r</em> = 0,476, <em>p</em> &lt; 0,001; Spearman <em>r<sub>s</sub></em> = 0,450, <em>p</em> &lt; 0,001). Basit doğrusal regresyon denklemi <code>y = 12,000 + 0,319x</code> olup FOMO tek başına sınav kaygısı varyansının <strong>%22,7</strong>'sini açıklamaktadır (<em>F</em>(1, 306) = 89,875, <em>p</em> &lt; 0,001).
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Çoklu Regresyon Yordayıcısı (n = 302 • Bağımlı: Westside Toplam)</th>
+                <th class="num-cell">B</th>
+                <th class="num-cell">SH</th>
+                <th class="num-cell">Beta (β)</th>
+                <th class="num-cell">t</th>
+                <th class="num-cell">p</th>
+                <th class="num-cell">VIF</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>(Sabit / Constant)</strong></td>
+                <td class="num-cell">18,925</td>
+                <td class="num-cell">4,729</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">4,002</td>
+                <td class="num-cell">&lt; 0,001</td>
+                <td class="num-cell">—</td>
+                <td><span class="badge badge-neutral">Sabit</span></td>
+              </tr>
+              <tr>
+                <td><strong>FOMO Toplam (S26 ters)</strong></td>
+                <td class="num-cell">0,336</td>
+                <td class="num-cell">0,036</td>
+                <td class="num-cell"><strong>0,500</strong></td>
+                <td class="num-cell">9,249</td>
+                <td class="num-cell"><strong>&lt; 0,001</strong></td>
+                <td class="num-cell">1,144</td>
+                <td><span class="badge badge-sig">En Güçlü Yordayıcı</span></td>
+              </tr>
+              <tr>
+                <td><strong>Soru 2 (S2)</strong></td>
+                <td class="num-cell">1,843</td>
+                <td class="num-cell">0,773</td>
+                <td class="num-cell">0,185</td>
+                <td class="num-cell">2,384</td>
+                <td class="num-cell">0,018</td>
+                <td class="num-cell">2,371</td>
+                <td><span class="badge badge-sig">Model İçi Anlamlı</span></td>
+              </tr>
+              <tr>
+                <td><strong>Soru 3 (S3)</strong></td>
+                <td class="num-cell">-2,591</td>
+                <td class="num-cell">0,755</td>
+                <td class="num-cell">-0,276</td>
+                <td class="num-cell">-3,433</td>
+                <td class="num-cell">0,001</td>
+                <td class="num-cell">2,538</td>
+                <td><span class="badge badge-warn">İhtiyatla Yorumlanmalı*</span></td>
+              </tr>
+              <tr>
+                <td>Sınıf Düzeyi (9–12)</td>
+                <td class="num-cell">-0,638</td>
+                <td class="num-cell">0,382</td>
+                <td class="num-cell">-0,085</td>
+                <td class="num-cell">-1,670</td>
+                <td class="num-cell">0,096</td>
+                <td class="num-cell">1,011</td>
+                <td><span class="badge badge-neutral">Anlamlı Değil</span></td>
+              </tr>
+              <tr>
+                <td>Soru 4 (S4)</td>
+                <td class="num-cell">0,051</td>
+                <td class="num-cell">0,386</td>
+                <td class="num-cell">0,008</td>
+                <td class="num-cell">0,132</td>
+                <td class="num-cell">0,895</td>
+                <td class="num-cell">1,329</td>
+                <td><span class="badge badge-neutral">Anlamlı Değil</span></td>
+              </tr>
+              <tr>
+                <td>Soru 5 (S5)</td>
+                <td class="num-cell">-0,116</td>
+                <td class="num-cell">0,510</td>
+                <td class="num-cell">-0,012</td>
+                <td class="num-cell">-0,227</td>
+                <td class="num-cell">0,821</td>
+                <td class="num-cell">1,157</td>
+                <td><span class="badge badge-neutral">Anlamlı Değil</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          *<strong>İstatistiksel Not (Çoklu Regresyon, R² = %24,7, F(6, 295) = 16,148, p &lt; 0,001):</strong> S3 katsayısının negatif işareti (<em>B</em> = -2,591, β = -0,276, <em>p</em> = 0,001), S2 ile yüksek korelasyonu (<em>r<sub>s</sub></em> = 0,728) nedeniyle baskılayıcı/paylaşılan varyans etkisi taşıyabileceğinden ihtiyatla yorumlanmalıdır.
+        </div>
+      </div>
+
+      <!-- TAB 2: Item Profiles -->
+      <div class="tab-panel" id="tab-items" role="tabpanel">
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <h3 id="itemChartTitle">Westside Sınav Kaygısı Madde Ortalamaları (1–5 Ölçeği)</h3>
+            <div class="pill-group" id="itemScaleGroup">
+              <button class="pill-btn active" data-scale="ws">Westside (WS1–WS11)</button>
+              <button class="pill-btn" data-scale="fomo">FOMO (S6–S26)</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="itemsStage"></div>
+          <div class="note-box" id="itemNoteBox">
+            <strong>Sınav Kaygısı Madde Örüntüsü:</strong> En yüksek ortalamalar <strong>WS11</strong> (3,71 ± 1,15 — sınav sonrası değerlendirme endişesi), <strong>WS2</strong> (3,30 ± 1,25 — unutma endişesi) ve <strong>WS3</strong> (3,28 ± 1,21 — yanlış yapıyorum düşüncesi); en düşük ortalama ise <strong>WS4</strong> (2,08 ± 1,27 — dersten kalma düşüncesi) maddesindedir.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Grades -->
+      <div class="tab-panel" id="tab-grades" role="tabpanel">
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <h3>9, 10, 11 ve 12. Sınıflara Göre Sınav Kaygısı ve FOMO Ortalamaları</h3>
+            <span class="badge badge-neutral">Her iki ölçekte sınıf farkı yok (p &gt; 0,05)</span>
+          </div>
+          <div class="svg-stage" id="gradesStage"></div>
+          <div class="note-box">
+            <strong>Sınıf Karşılaştırmaları:</strong> Sınav kaygısı için ANOVA <em>F</em>(3, 310) = 0,769 (<em>p</em> = 0,512; Kruskal-Wallis <em>p</em> = 0,636) ve FOMO için ANOVA <em>F</em>(3, 309) = 1,538 (<em>p</em> = 0,205; Kruskal-Wallis <em>p</em> = 0,320) anlamlı fark göstermemiştir. Bu bulgu, önleyici PDR çalışmalarının yalnızca 12. sınıflara değil <strong>9–12. sınıfların tamamına</strong> yayılması gerektiğini ortaya koymaktadır.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Usage S2-S5 + Bonferroni -->
+      <div class="tab-panel" id="tab-usage" role="tabpanel">
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <h3 id="usageChartTitle">Soru 4 (S4) Gruplarına Göre FOMO Ortalamaları</h3>
+            <div class="pill-group" id="usageSelectGroup">
+              <button class="pill-btn" data-var="S2">S2 (p = 0,045)</button>
+              <button class="pill-btn" data-var="S3">S3 (p = 0,001*)</button>
+              <button class="pill-btn active" data-var="S4">S4 (p &lt; 0,001*)</button>
+              <button class="pill-btn" data-var="S5">S5 (p &lt; 0,001*)</button>
+            </div>
+          </div>
+          <div class="svg-stage" id="usageStage"></div>
+          <div class="note-box" id="usageNoteBox">
+            <strong>Bonferroni Düzeltmesi (α = 0,05 / 4 = 0,0125):</strong> FOMO puanları açısından <strong>S3</strong> (<em>p</em> = 0,001), <strong>S4</strong> (<em>p</em> &lt; 0,001) ve <strong>S5</strong> (<em>p</em> &lt; 0,001) grupları Bonferroni sonrasında anlamlı farklılık göstermektedir; <strong>S2</strong> (<em>p</em> = 0,045) ise Bonferroni sınırında anlamlılığını korumamıştır. <em>Not: S2'nin tek başına grup karşılaştırmasında anlamlı çıkmaması ile çoklu regresyon modelinde diğer değişkenlerle birlikte yer alması farklı analiz düzeyleridir.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İnteraktif Dijital Farkındalık ve Öz-Düzenleme Aracı -->
+  <section class="section" id="oz-duzenleme">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Öğrenci Öz-Düzenleme Aracı • Etik &amp; Anonim</div>
+        <h2>Dijital Alışkanlık ve Sınav Hazırlığı Farkındalık Kontrolü</h2>
+        <p>Günlük alışkanlıklarınıza göre etiketlemeden uzak, uygulanabilir dijital öz-düzenleme ve sınav stratejisi önerileri oluşturun.</p>
+      </div>
+
+      <div class="amber-box" style="margin-bottom:24px;">
+        <strong>Etik ve Gizlilik Beyanı:</strong> Bu araç yalnızca farkındalık ve öz-düzenleme önerileri sunmak amacıyla tarayıcınızda çalışır. Hiçbir kişisel veri toplamaz veya kaydetmez; tıbbi/klinik tanı koymaz ve kategorik etiketleme ("düşük/orta/yüksek" vb.) yapmaz.
+      </div>
+
+      <div class="tool-grid">
+        <div class="card">
+          <h3 style="margin-bottom:18px;">Günlük Alışkanlıklarını İşaretle (1 = Nadiren • 5 = Sıklıkla)</h3>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-notif">Ders çalışırken bildirimleri/mesajları kontrol etme isteğim</label>
+              <span class="slider-val" id="val-notif">3 / 5</span>
+            </div>
+            <input type="range" id="sl-notif" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-night">Akşam 19.00 sonrası veya uyku öncesi ekranda kalma sürem</label>
+              <span class="slider-val" id="val-night">3 / 5</span>
+            </div>
+            <input type="range" id="sl-night" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-postexam">Sınav sonrası "yeterince iyi yapamadım mı?" düşüncesi (WS11)</label>
+              <span class="slider-val" id="val-postexam">4 / 5</span>
+            </div>
+            <input type="range" id="sl-postexam" min="1" max="5" value="4" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="sl-recall">Çalıştığım konuları sınavda unutma veya yanlış yapma kaygısı (WS2/WS3)</label>
+              <span class="slider-val" id="val-recall">3 / 5</span>
+            </div>
+            <input type="range" id="sl-recall" min="1" max="5" value="3" />
+          </div>
+
+          <div class="slider-item" style="margin-bottom:6px;">
+            <div class="slider-head">
+              <label for="sl-social">Sosyal medyada gündemi/arkadaşları kaçırma tedirginliği</label>
+              <span class="slider-val" id="val-social">3 / 5</span>
+            </div>
+            <input type="range" id="sl-social" min="1" max="5" value="3" />
+          </div>
+        </div>
+
+        <div class="feedback-panel" aria-live="polite">
+          <span class="badge badge-sig" style="margin-bottom:10px;">Kişiselleştirilmiş Öz-Düzenleme Önerileri</span>
+          <h3 style="margin:0 0 8px; color:var(--navy);">Senin İçin Öne Çıkan Odak Alanları</h3>
+          <p style="margin:0; font-size:0.88rem; color:var(--ink-muted);">Seçimlerine göre araştırma bulgularıyla (WS11, WS2, WS3 ve JOMO yaklaşımı) uyumlu pratik adımlar:</p>
+          <ul class="tip-list" id="tipsOutput"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. JOMO'nun Kuralları Afişi -->
+  <section class="section section-alt" id="jomo">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Bölüm 8 • Ek Görsel Materyal &amp; Farkındalık</div>
+        <h2>JOMO'nun Kuralları (Joy of Missing Out)</h2>
+        <p>Bir şeyleri kaçırma mutluluğu: "EKRANI KAPAT, HAYATA BAĞLAN!" — sürekli çevrim içi olma baskısından uzaklaşıp kendi zamanının, sakinliğin ve gerçek hayattaki anların tadını çıkarma hâli.</p>
+      </div>
+
+      <div class="jomo-grid">
+        <div>
+          <div class="poster-frame" id="posterOpen" role="button" tabindex="0" aria-label="JOMO afişini büyüt">
+            <img src="assets/jomo-afis.png" alt="JOMO'nun Kuralları (Joy of Missing Out) farkındalık afişi" />
+            <div class="poster-caption">Görsel 1. JOMO'nun Kuralları (Joy of Missing Out) farkındalık afişi • Büyütmek için tıklayın</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="jomo-rule">
+            <span class="jomo-num">1</span>
+            <div>
+              <strong style="color:var(--navy); display:block; margin-bottom:2px;">Öneri 1</strong>
+              <span style="font-size:0.93rem; color:var(--ink-muted);">Telefon üzerinde sosyal medya, mesajlaşma, oyun ve internet kullanılamaz.</span>
+            </div>
+          </div>
+
+          <div class="jomo-rule">
+            <span class="jomo-num">2</span>
+            <div>
+              <strong style="color:var(--navy); display:block; margin-bottom:2px;">Öneri 2</strong>
+              <span style="font-size:0.93rem; color:var(--ink-muted);">19.00'dan 07.00'ye kadar bu kurallar geçerlidir.</span>
+            </div>
+          </div>
+
+          <div class="amber-box" style="margin:16px 0;">
+            <strong>Web Sitesi Yayın Notu:</strong> Afişteki ifadeler gönüllü bir farkındalık etkinliği için öneri niteliğindedir; zorunlu bir yasak veya tıbbi/klinik bir kural değildir.
+          </div>
+
+          <div class="card" style="background:#fff;">
+            <h3 style="margin-bottom:4px;">Bu Akşam İçin Mini JOMO Denemesi</h3>
+            <p style="font-size:0.84rem; margin-bottom:8px;">İsteğe bağlı olarak bu akşam denemek istediğin adımları işaretle (yalnızca bu sayfada görünür):</p>
+            <div class="checklist">
+              <label class="check-item"><input type="checkbox" /> 19.00'da sosyal medya bildirimlerini sessize almak</label>
+              <label class="check-item"><input type="checkbox" /> Ders çalışırken telefonu başka bir odada bırakmak</label>
+              <label class="check-item"><input type="checkbox" /> Uyku öncesi son 45 dakikayı ekransız geçirmek</label>
+              <label class="check-item"><input type="checkbox" /> Sabah 07.00'ye kadar uyanma alarmı için telefon yerine saat kullanmak</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Veli, Eğitimci ve Araştırmacı Köşesi -->
+  <section class="section" id="paydaslar">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Bölüm 5 &amp; 6 • Paydaş Köşesi ve Bilimsel Şeffaflık</div>
+        <h2>Veli, Eğitimci ve Araştırmacı Köşesi</h2>
+        <p>Araştırma bulgularının okul rehberlik servisleri, aileler ve gelecek akademik çalışmalar için kanıta dayalı uygulama önerileri.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:28px;">
+        <div class="card">
+          <span class="badge badge-sig" style="margin-bottom:10px;">Okul PDR &amp; Uygulama</span>
+          <h3>Kapsayıcı Erken Müdahale (9–12)</h3>
+          <p>Sınıf düzeyleri arasında anlamlı fark çıkmadığından 9–12. sınıfların tamamını kapsayan erken müdahale; bildirim/ekran süresi yönetimi ve dijital farkındalık; <strong>WS11, WS2 ve WS3</strong> odaklı bilişsel yeniden yapılandırma ve sınav stratejileri; etiketlemeden uzak kapsayıcı programlar.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-warn" style="margin-bottom:10px;">Aileler İçin</span>
+          <h3>Destekleyici Dijital Sınırlar</h3>
+          <p>Baskıcı ve tek taraflı yasaklar yerine öğrenciyle birlikte planlanan ekran sınırları, ev içinde ortak ekransız zaman dilimleri (JOMO) ve sınav dönemlerinde yargılayıcı olmayan destekleyici iletişim kurulması.</p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral" style="margin-bottom:10px;">Araştırmacılar İçin</span>
+          <h3>İleri Çalışma Önerileri</h3>
+          <p>Farklı bölge ve okul türlerinde geniş örneklemler, FOMO'nun aracı rolü için Yapısal Eşitlik Modellemesi (YEM), nesnel ekran süresi ölçümleri, ön-test/son-test kontrol gruplu deneysel çalışmalar ve JOMO katılım dinamiklerinin incelenmesi.</p>
+        </div>
+      </div>
+
+      <!-- 6. Sınırlılıklar ve Yapay Zekâ Beyanı -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sınırlılıklar</h3>
+          <p>Araştırmanın kesitsel desende yürütülmüş olması, verilerin öz bildirim (self-report) araçlarına dayanması, FOMO Anketi C bölümünde Westside ölçeği ile olası içerik örtüşmesi, uygun örnekleme nedeniyle genellenebilirlik sınırı, S2–S5 değişkenlerinin regresyona sayısal girişi ve artık tanılamalarının mevcut çıktılarda yer almaması çalışmanın temel sınırlılıklarıdır.</p>
+        </div>
+        <div class="card">
+          <h3>Yapay Zekâ Kullanım ve Etik Beyanı</h3>
+          <p style="margin-bottom:10px;"><strong>Yapay Zekâ Kullanım Beyanı:</strong> Gemini (Ücretsiz Sürüm) ve Helium (Aralık 2026); literatür yapılandırma, yazım/biçimlendirme ve tutarlılık düzenlemesi kapsamında kullanılmıştır.</p>
+          <p><strong>Gizlilik Beyanı:</strong> Web sitesindeki bilgilendirme ve öz-değerlendirme araçları kişisel veri toplamaz, tıbbi/klinik tanı koymaz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Kaynakça (Raporla Birebir) -->
+  <section class="section section-alt" id="kaynakca">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag">Bölüm 7 • Kaynakça (Raporla Birebir)</div>
+        <h2>Akademik Kaynakça (APA 7)</h2>
+        <p>TÜBİTAK 2204 araştırma raporuyla birebir uyumlu 13 akademik kaynak.</p>
+      </div>
+
+      <div class="ref-controls">
+        <input type="search" id="refSearch" class="ref-search" placeholder="Yazar, yıl veya anahtar kelime ile kaynakçada ara (örn. Totan, Przybylski, 2023)..." aria-label="Kaynakçada ara" />
+        <button class="btn btn-secondary" id="copyRefsBtn">Tüm Kaynakçayı Kopyala</button>
+      </div>
+
+      <ol class="ref-list" id="refList">
+        <li>Akkaya, M., &amp; Demirtaş Zorbaz, S. (2023). Sınav kaygısına sahip bir ergenle çalışma: Kısa süreli bilişsel davranışçı müdahale. <em>Humanistic Perspective</em>, 5(3), 1148–1165. <a href="https://doi.org/10.47793/hp.1291925" target="_blank" rel="noopener">https://doi.org/10.47793/hp.1291925</a></li>
+        <li>Alp Aydıner, R. (2021). <em>Geç ergenlerde sınav kaygısı, akran baskısı ve otomatik düşünceler arasındaki ilişkinin incelenmesi</em> (Yüksek lisans tezi). İstanbul Gelişim Üniversitesi Lisansüstü Eğitim Enstitüsü, İstanbul.</li>
+        <li>Erdoğan, A., Yılmaz, Y., &amp; Hocaoğlu, Ç. (2021). The new disease of the modern age: What is the fear of missing out “FOMO”? A review. <em>Cyprus Turkish Journal of Psychiatry &amp; Psychology</em>, 3(3), 217–222. <a href="https://doi.org/10.35365/ctjpp.21.3.23" target="_blank" rel="noopener">https://doi.org/10.35365/ctjpp.21.3.23</a></li>
+        <li>Eysenck, M. W., Derakshan, N., Santos, R., &amp; Calvo, M. G. (2007). Anxiety and cognitive performance: Attentional control theory. <em>Emotion</em>, 7(2), 336–353.</li>
+        <li>Festinger, L. (1954). A theory of social comparison processes. <em>Human Relations</em>, 7(2), 117–140.</li>
+        <li>Göktaş, H., &amp; Demirer, V. (2023). Lise öğrencilerinin nomofobi, akıllı telefon bağımlılığı ve akademik başarı düzeyleri arasındaki ilişki. <em>Eğitim Teknolojisi Kuram ve Uygulama</em>, 13(1), 209–232.</li>
+        <li>Korkmaz Yayın, B., Keloğlu, F. N., Mustafalı, U., Atay, B., Şire, B., Salmanova, A., Aydoğdu, S., Ceylan Ergun, C., &amp; Burgin, G. (2025). Gelişmeleri kaçırma korkusu, bilinçli farkındalık ve kaygı: Üniversite öğrencileri örnekleminde bir model testi. <em>Klinik Psikoloji Dergisi</em>, 9(2), 192–204.</li>
+        <li>Liebert, R. M., &amp; Morris, L. W. (1967). Cognitive and emotional components of test anxiety: A distinction and some initial data. <em>Psychological Reports</em>, 20(3), 975–978.</li>
+        <li>Przybylski, A. K., Murayama, K., DeHaan, C. R., &amp; Gladwell, V. (2013). Motivational, emotional, and behavioral correlates of fear of missing out. <em>Computers in Human Behavior</em>, 29(4), 1841–1848.</li>
+        <li>Reyhan, S., Özoruç, S., &amp; Çınar, Y. (2025). Lise öğrencilerinin nomofobi ve ergen özgüven düzeylerinin incelenmesi. <em>Akdeniz Spor Bilimleri Dergisi</em>, 8(3), 513–525. <a href="https://doi.org/10.38021/asbid.1690789" target="_blank" rel="noopener">https://doi.org/10.38021/asbid.1690789</a></li>
+        <li>Sarason, I. G. (1984). Stress, anxiety, and cognitive interference: Reactions to tests. <em>Journal of Personality and Social Psychology</em>, 46(4), 929–938.</li>
+        <li>Sarıtaş, H., Balcı, Ş., &amp; Solak, E. (2024). Lise öğrencileri arasında FoMO ve sosyal medya bağımlılığı ilişkisinde can sıkıntısının aracılık rolü. <em>Selçuk Üniversitesi Sosyal Bilimler Enstitüsü Dergisi</em>, (54), 140–158. <a href="https://doi.org/10.52642/susbed.1468359" target="_blank" rel="noopener">https://doi.org/10.52642/susbed.1468359</a></li>
+        <li>Totan, T. (2018). Ortaokul ve lise öğrencilerinde sınav kaygısının değerlendirilmesi: Westside sınav kaygısı ölçeği. <em>Batı Anadolu Eğitim Bilimleri Dergisi</em>, 9(2), 143–155.</li>
+        <li>Totan, T., &amp; Yavuz, Y. (2009). Westside sınav kaygısı ölçeğinin Türkçe formunun geçerlik ve güvenirlik çalışması. <em>Mehmet Akif Ersoy Üniversitesi Eğitim Fakültesi Dergisi</em>, 9(17), 95–109.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Lise Öğrencilerinde FOMO ile Sınav Kaygısı Arasındaki İlişki</strong>
+          <p style="margin:6px 0 0; max-width:56ch;">TÜBİTAK 2204 Araştırma Raporu temelinde hazırlanmış bilimsel bilgilendirme, veri görselleştirme ve dijital farkındalık platformu.</p>
+        </div>
+        <div style="text-align:right;">
+          <div>IBM SPSS Statistics 26 • <em>N</em> = 319</div>
+          <div style="margin-top:4px; opacity:0.8;">Westside İzni: Prof. Dr. Tarık Totan</div>
+        </div>
+      </div>
+      <div class="footer-note">
+        Bu web sitesi kişisel veri toplamaz, çerez/takip aracı kullanmaz ve tıbbi/klinik tanı koymaz. Tüm içerik eğitim ve farkındalık amaçlıdır.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox for JOMO Poster -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img src="assets/jomo-afis.png" alt="JOMO'nun Kuralları Afişi (Büyütülmüş)" />
+  </div>
+
+  <!-- Shared Tooltip -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
