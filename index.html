@@ -264,13 +264,14 @@
       <div class="section-head">
         <div class="section-tag">Bölüm 4 • İnteraktif Bulgular Panosu</div>
         <h2>SPSS 26 Doğrulanmış Verileriyle Canlı Grafikler</h2>
-        <p>Aşağıdaki sekmelerden korelasyon/regresyon, sınıf düzeyleri ve Bonferroni düzeltmeli dijital kullanım grubu karşılaştırmalarını etkileşimli olarak inceleyebilirsiniz.</p>
+        <p>Aşağıdaki sekmelerden korelasyon/regresyon, sınıf düzeyleri, Bonferroni düzeltmeli dijital kullanım grubu karşılaştırmalarını ve iki ölçeğin maddeleri arasındaki çapraz korelasyon matrisini etkileşimli olarak inceleyebilirsiniz.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Bulgular Sekmeleri">
         <button class="tab-btn active" data-tab="tab-scatter" role="tab" aria-selected="true">1. FOMO ↔ Sınav Kaygısı &amp; Regresyon</button>
         <button class="tab-btn" data-tab="tab-grades" role="tab" aria-selected="false">2. Sınıf Karşılaştırmaları (9–12)</button>
         <button class="tab-btn" data-tab="tab-usage" role="tab" aria-selected="false">3. Dijital Kullanım (S2–S5 &amp; Bonferroni)</button>
+        <button class="tab-btn" data-tab="tab-crosscorr" role="tab" aria-selected="false">4. Çapraz Korelasyon (S6–S26 × WS1–WS11)</button>
       </div>
 
       <!-- TAB 1: Scatter + Regression -->
@@ -414,6 +415,28 @@
           <div class="svg-stage" id="usageStage"></div>
           <div class="note-box" id="usageNoteBox">
             <strong>Bonferroni Düzeltmesi (α = 0,05 / 4 = 0,0125):</strong> FOMO puanları açısından <strong>S3</strong> (<em>p</em> = 0,001), <strong>S4</strong> (<em>p</em> &lt; 0,001) ve <strong>S5</strong> (<em>p</em> &lt; 0,001) grupları Bonferroni sonrasında anlamlı farklılık göstermektedir; <strong>S2</strong> (<em>p</em> = 0,045) ise Bonferroni sınırında anlamlılığını korumamıştır. <em>Not: S2'nin tek başına grup karşılaştırmasında anlamlı çıkmaması ile çoklu regresyon modelinde diğer değişkenlerle birlikte yer alması farklı analiz düzeyleridir.</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Cross-Correlation Matrix (S6-S26 x WS1-WS11) -->
+      <div class="tab-panel" id="tab-crosscorr" role="tabpanel">
+        <div class="chart-card">
+          <div class="chart-toolbar">
+            <h3 id="crossCorrTitle">Çapraz Korelasyon Matrisi: FOMO (S6–S26) × Westside (WS1–WS11) — Pearson r</h3>
+            <div class="pill-group" id="corrMethodGroup" aria-label="Korelasyon Katsayısı Seçimi">
+              <button class="pill-btn active" data-method="pearson">Pearson r</button>
+              <button class="pill-btn" data-method="spearman">Spearman r<sub>s</sub></button>
+            </div>
+          </div>
+          <div class="corr-legend" aria-hidden="true">
+            <span class="corr-legend-label">Negatif (-0,05)</span>
+            <div class="corr-legend-bar"></div>
+            <span class="corr-legend-label">Güçlü Pozitif (+0,48)</span>
+          </div>
+          <div class="heatmap-wrap" id="crossCorrStage"></div>
+          <div class="note-box">
+            <strong>Çapraz Korelasyon Notu (S26 ters kodlu • Çift bazlı <em>n</em> = 314–319):</strong> Matris, FOMO Anketi maddeleri (S6–S26; <code>S26_TERS = 6 - S26</code>) ile Westside Sınav Kaygısı Ölçeği maddeleri (WS1–WS11) arasındaki ikili korelasyonları göstermektedir. Pearson <em>r</em> değerleri <strong>-0,050</strong> ile <strong>+0,477</strong>; Spearman <em>r<sub>s</sub></em> değerleri ise <strong>-0,051</strong> ile <strong>+0,476</strong> aralığındadır. En güçlü pozitif korelasyonlar <strong>S15 × WS7</strong> (<em>r</em> = 0,477), <strong>S16 × WS3</strong> (<em>r</em> = 0,466), <strong>S16 × WS2</strong> (<em>r</em> = 0,443) ve <strong>S15 × WS2</strong> (<em>r</em> = 0,438) çiftlerindedir. <em>Sınırlılık hatırlatması:</em> FOMO Anketi C bölümü maddelerinde Westside ile olası içerik örtüşmesi değerlendirilirken dikkate alınmalıdır.
           </div>
         </div>
       </div>

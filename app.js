@@ -273,7 +273,103 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. EVENT WIRING (TABS, FILTERS, LIGHTBOX, REFERENCES, MOBILE MENU)
+     4. CROSS-CORRELATION MATRIX HEATMAP (S6–S26 × WS1–WS11)
+     ------------------------------------------------------------------------ */
+  let activeCorrMethod = 'pearson';
+
+  function corrCellStyle(v) {
+    if (v < 0) {
+      const t = Math.min(1, Math.abs(v) / 0.12);
+      const r = Math.round(244 - 60 * t);
+      const g = Math.round(247 - 39 * t);
+      const b = Math.round(250 - 18 * t);
+      return { bg: `rgb(${r},${g},${b})`, fg: '#12263f' };
+    }
+    if (v < 0.28) {
+      const t = v / 0.28;
+      const r = Math.round(244 - (244 - 78) * t);
+      const g = Math.round(247 - (247 - 165) * t);
+      const b = Math.round(250 - (250 - 158) * t);
+      return { bg: `rgb(${r},${g},${b})`, fg: t > 0.72 ? '#ffffff' : '#12263f' };
+    }
+    const t = Math.min(1, (v - 0.28) / 0.20);
+    const r = Math.round(224 - (224 - 201) * t);
+    const g = Math.round(145 - (145 - 76) * t);
+    const b = Math.round(108 - (108 - 44) * t);
+    return { bg: `rgb(${r},${g},${b})`, fg: '#ffffff' };
+  }
+
+  function renderCrossCorr() {
+    const stage = document.getElementById('crossCorrStage');
+    const titleEl = document.getElementById('crossCorrTitle');
+    if (!stage || !DATA.crossCorr) return;
+
+    const cc = DATA.crossCorr;
+    const mat = activeCorrMethod === 'pearson' ? cc.pearson : cc.spearman;
+    const methodLabel = activeCorrMethod === 'pearson' ? 'Pearson r' : 'Spearman rₛ';
+    titleEl.textContent = `Çapraz Korelasyon Matrisi: FOMO (S6–S26) × Westside (WS1–WS11) — ${methodLabel}`;
+
+    const wsMap = {};
+    (DATA.wsItems || []).forEach((w) => { wsMap[w.code] = w.label; });
+
+    const table = document.createElement('table');
+    table.className = 'heatmap-table';
+    table.setAttribute('aria-label', titleEl.textContent);
+
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    const corner = document.createElement('th');
+    corner.className = 'corner-head';
+    corner.textContent = 'FOMO \\ WS';
+    hr.appendChild(corner);
+
+    cc.cols.forEach((col) => {
+      const th = document.createElement('th');
+      th.textContent = col;
+      th.title = wsMap[col] || col;
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    cc.rows.forEach((rowLabel, ri) => {
+      const tr = document.createElement('tr');
+      const rth = document.createElement('th');
+      rth.className = 'row-head';
+      rth.textContent = rowLabel;
+      tr.appendChild(rth);
+
+      cc.cols.forEach((colLabel, ci) => {
+        const val = mat[ri][ci];
+        const pVal = cc.pearson[ri][ci];
+        const sVal = cc.spearman[ri][ci];
+        const nVal = cc.n[ri][ci];
+        const st = corrCellStyle(val);
+        const td = document.createElement('td');
+        td.className = 'hm-cell';
+        td.style.backgroundColor = st.bg;
+        td.style.color = st.fg;
+        td.textContent = val.toFixed(2).replace('.', ',');
+
+        const wsDesc = wsMap[colLabel] ? `<br/><span style="opacity:0.85; font-size:0.74rem;">${wsMap[colLabel]}</span>` : '';
+        td.addEventListener('mousemove', (e) => showTip(
+          e,
+          `<strong>${rowLabel} × ${colLabel}</strong>${wsDesc}<br/>Pearson <em>r</em> = <strong>${pVal.toFixed(3).replace('.', ',')}</strong> • Spearman <em>r<sub>s</sub></em> = <strong>${sVal.toFixed(3).replace('.', ',')}</strong><br/>Geçerli <em>n</em> = ${nVal}`
+        ));
+        td.addEventListener('mouseleave', hideTip);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    stage.innerHTML = '';
+    stage.appendChild(table);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. EVENT WIRING (TABS, FILTERS, LIGHTBOX, REFERENCES, MOBILE MENU)
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -300,6 +396,15 @@
       btn.classList.add('active');
       activeUsage = btn.dataset.var;
       renderUsage();
+    });
+  });
+
+  document.querySelectorAll('#corrMethodGroup .pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#corrMethodGroup .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCorrMethod = btn.dataset.method;
+      renderCrossCorr();
     });
   });
 
@@ -360,5 +465,6 @@
   renderScatter();
   renderGrades();
   renderUsage();
+  renderCrossCorr();
   updateSelfReg();
 })();

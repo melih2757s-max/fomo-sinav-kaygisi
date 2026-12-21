@@ -924,6 +924,90 @@ input[type="range"] {
   color: var(--ink);
 }
 
+/* ---------- Cross-Correlation Heatmap ---------- */
+.corr-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.corr-legend-bar {
+  width: 180px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b8d0e8 0%, #f4f7fa 14%, #c6e6e3 42%, #4ea59e 68%, #e07d57 88%, #c94c2c 100%);
+  border: 1px solid var(--border);
+}
+
+.heatmap-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.heatmap-table {
+  width: 100%;
+  min-width: 740px;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: 0.78rem;
+  background: var(--bg);
+}
+
+.heatmap-table th {
+  background: var(--navy);
+  color: #fff;
+  padding: 8px 6px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.heatmap-table th.row-head {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #f0f4f8;
+  color: var(--navy);
+  text-align: right;
+  padding: 6px 10px;
+  border-right: 1px solid var(--border);
+  min-width: 86px;
+}
+
+.heatmap-table th.corner-head {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: var(--navy);
+  color: #fff;
+  text-align: right;
+  padding: 8px 10px;
+}
+
+.heatmap-table td.hm-cell {
+  padding: 6px 4px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.heatmap-table td.hm-cell:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px var(--navy);
+  position: relative;
+  z-index: 1;
+}
+
 /* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed;
