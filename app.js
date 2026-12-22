@@ -369,6 +369,78 @@
   }
 
   /* ------------------------------------------------------------------------
+     4B. SENSITIVITY ANALYSIS COMPARISON CHART (21 vs 19 ITEMS, N = 308)
+     ------------------------------------------------------------------------ */
+  function renderSensitivity() {
+    const stage = document.getElementById('sensitivityStage');
+    if (!stage) return;
+    stage.innerHTML = '';
+
+    const metrics = [
+      { label: 'Pearson r', full: 0.476, reduced: 0.421, max: 0.6, fmt: (v) => v.toFixed(3).replace('.', ','), note: 'Δr = −0,055 (−%11,6 göreli)' },
+      { label: 'Spearman rₛ', full: 0.450, reduced: 0.407, max: 0.6, fmt: (v) => v.toFixed(3).replace('.', ','), note: 'Δrₛ = −0,044 (−%9,7 göreli)' },
+      { label: 'Açıklanan Varyans (R²)', full: 22.7, reduced: 17.8, max: 30, fmt: (v) => `%${v.toFixed(1).replace('.', ',')}`, note: 'Varyansın %78,2’si korunuyor' },
+      { label: 'Cronbach α', full: 0.854, reduced: 0.847, max: 1.0, fmt: (v) => v.toFixed(3).replace('.', ','), note: 'Δα = −0,007 (yüksek güvenirlik)' }
+    ];
+
+    const W = 860, H = 290;
+    const pad = { top: 44, right: 32, bottom: 32, left: 32 };
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Duyarlılık analizi karşılaştırma grafiği' });
+
+    // Legend
+    const legX = pad.left;
+    svg.appendChild(svgEl('rect', { x: legX, y: 12, width: 14, height: 14, rx: 3, fill: COLORS.navy }));
+    svg.appendChild(svgEl('text', { x: legX + 20, y: 23, fill: COLORS.navy, 'font-size': 11.8, 'font-weight': '700' }, 'Tam Ölçek (21 Madde, S26 ters)'));
+    svg.appendChild(svgEl('rect', { x: legX + 230, y: 12, width: 14, height: 14, rx: 3, fill: COLORS.teal }));
+    svg.appendChild(svgEl('text', { x: legX + 250, y: 23, fill: COLORS.teal, 'font-size': 11.8, 'font-weight': '700' }, 'Duyarlılık Modeli (19 Madde, S15 & S16 Hariç)'));
+
+    const colW = (W - pad.left - pad.right) / metrics.length;
+    const chartTop = pad.top + 16;
+    const chartH = 152;
+    const baseY = chartTop + chartH;
+
+    metrics.forEach((m, i) => {
+      const cx = pad.left + i * colW + colW / 2;
+      const bw = 44;
+      const gap = 12;
+
+      // Subtle panel background
+      svg.appendChild(svgEl('rect', {
+        x: pad.left + i * colW + 8, y: pad.top, width: colW - 16, height: H - pad.top - 10,
+        rx: 10, fill: '#f8fafc', stroke: COLORS.grid, 'stroke-width': 1
+      }));
+
+      // Baseline
+      svg.appendChild(svgEl('line', {
+        x1: pad.left + i * colW + 22, y1: baseY, x2: pad.left + (i + 1) * colW - 22, y2: baseY,
+        stroke: '#cbd5e1', 'stroke-width': 1.2
+      }));
+
+      const h1 = (m.full / m.max) * (chartH - 28);
+      const h2 = (m.reduced / m.max) * (chartH - 28);
+      const x1 = cx - bw - gap / 2;
+      const x2 = cx + gap / 2;
+
+      const r1 = svgEl('rect', { x: x1, y: baseY - h1, width: bw, height: h1, rx: 6, fill: COLORS.navy, 'fill-opacity': 0.9, style: 'cursor:pointer;' });
+      r1.addEventListener('mousemove', (e) => showTip(e, `<strong>${m.label}</strong><br/>Tam Ölçek (21 Madde): <strong>${m.fmt(m.full)}</strong><br/><em>${m.note}</em>`));
+      r1.addEventListener('mouseleave', hideTip);
+      svg.appendChild(r1);
+      svg.appendChild(svgEl('text', { x: x1 + bw / 2, y: baseY - h1 - 7, 'text-anchor': 'middle', fill: COLORS.navy, 'font-size': 11.5, 'font-weight': '800' }, m.fmt(m.full)));
+
+      const r2 = svgEl('rect', { x: x2, y: baseY - h2, width: bw, height: h2, rx: 6, fill: COLORS.teal, 'fill-opacity': 0.9, style: 'cursor:pointer;' });
+      r2.addEventListener('mousemove', (e) => showTip(e, `<strong>${m.label}</strong><br/>S15 & S16 Hariç (19 Madde): <strong>${m.fmt(m.reduced)}</strong><br/><em>${m.note}</em>`));
+      r2.addEventListener('mouseleave', hideTip);
+      svg.appendChild(r2);
+      svg.appendChild(svgEl('text', { x: x2 + bw / 2, y: baseY - h2 - 7, 'text-anchor': 'middle', fill: COLORS.teal, 'font-size': 11.5, 'font-weight': '800' }, m.fmt(m.reduced)));
+
+      svg.appendChild(svgEl('text', { x: cx, y: baseY + 20, 'text-anchor': 'middle', fill: COLORS.navy, 'font-size': 12, 'font-weight': '700' }, m.label));
+      svg.appendChild(svgEl('text', { x: cx, y: baseY + 37, 'text-anchor': 'middle', fill: COLORS.muted, 'font-size': 10.2 }, m.note));
+    });
+
+    stage.appendChild(svg);
+  }
+
+  /* ------------------------------------------------------------------------
      5. EVENT WIRING (TABS, FILTERS, LIGHTBOX, REFERENCES, MOBILE MENU)
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.tab-btn').forEach((btn) => {
@@ -466,5 +538,6 @@
   renderGrades();
   renderUsage();
   renderCrossCorr();
+  renderSensitivity();
   updateSelfReg();
 })();

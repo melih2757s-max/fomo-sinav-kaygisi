@@ -264,7 +264,7 @@
       <div class="section-head">
         <div class="section-tag">Bölüm 4 • İnteraktif Bulgular Panosu</div>
         <h2>SPSS 26 Doğrulanmış Verileriyle Canlı Grafikler</h2>
-        <p>Aşağıdaki sekmelerden korelasyon/regresyon, sınıf düzeyleri, Bonferroni düzeltmeli dijital kullanım grubu karşılaştırmalarını ve iki ölçeğin maddeleri arasındaki çapraz korelasyon matrisini etkileşimli olarak inceleyebilirsiniz.</p>
+        <p>Aşağıdaki sekmelerden korelasyon/regresyon, sınıf düzeyleri, Bonferroni düzeltmeli dijital kullanım grubu karşılaştırmalarını, çapraz korelasyon matrisini ve S15–S16 duyarlılık analizini etkileşimli olarak inceleyebilirsiniz.</p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Bulgular Sekmeleri">
@@ -272,6 +272,7 @@
         <button class="tab-btn" data-tab="tab-grades" role="tab" aria-selected="false">2. Sınıf Karşılaştırmaları (9–12)</button>
         <button class="tab-btn" data-tab="tab-usage" role="tab" aria-selected="false">3. Dijital Kullanım (S2–S5 &amp; Bonferroni)</button>
         <button class="tab-btn" data-tab="tab-crosscorr" role="tab" aria-selected="false">4. Çapraz Korelasyon (S6–S26 × WS1–WS11)</button>
+        <button class="tab-btn" data-tab="tab-sensitivity" role="tab" aria-selected="false">5. Duyarlılık Analizi (S15–S16 Kontrolü)</button>
       </div>
 
       <!-- TAB 1: Scatter + Regression -->
@@ -438,6 +439,69 @@
           <div class="note-box">
             <strong>Çapraz Korelasyon Notu (S26 ters kodlu • Çift bazlı <em>n</em> = 314–319):</strong> Matris, FOMO Anketi maddeleri (S6–S26; <code>S26_TERS = 6 - S26</code>) ile Westside Sınav Kaygısı Ölçeği maddeleri (WS1–WS11) arasındaki ikili korelasyonları göstermektedir. Pearson <em>r</em> değerleri <strong>-0,050</strong> ile <strong>+0,477</strong>; Spearman <em>r<sub>s</sub></em> değerleri ise <strong>-0,051</strong> ile <strong>+0,476</strong> aralığındadır. En güçlü pozitif korelasyonlar <strong>S15 × WS7</strong> (<em>r</em> = 0,477), <strong>S16 × WS3</strong> (<em>r</em> = 0,466), <strong>S16 × WS2</strong> (<em>r</em> = 0,443) ve <strong>S15 × WS2</strong> (<em>r</em> = 0,438) çiftlerindedir. <em>Sınırlılık hatırlatması:</em> FOMO Anketi C bölümü maddelerinde Westside ile olası içerik örtüşmesi değerlendirilirken dikkate alınmalıdır.
           </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Sensitivity Analysis (Excluding S15 & S16) -->
+      <div class="tab-panel" id="tab-sensitivity" role="tabpanel">
+        <div class="chart-card" style="margin-bottom:22px;">
+          <div class="chart-toolbar">
+            <h3>Duyarlılık Analizi: S15 ve S16 Çıkarılmadan ve Çıkarıldıktan Sonra İlişki Gücü (N = 308)</h3>
+            <span class="badge badge-sig">Varyansın %78,2'si korunuyor • p &lt; 0,001</span>
+          </div>
+          <div class="svg-stage" id="sensitivityStage"></div>
+          <div class="note-box">
+            <strong>Kısa Değerlendirme (İçerik Örtüşmesi Kontrolü):</strong> FOMO Anketi C bölümünde sınav kaygısıyla olası içerik örtüşmesi taşıyan <strong>S15</strong> ve <strong>S16</strong> maddeleri çıkarıldığında Pearson <em>r</em> değeri <strong>0,476'dan 0,421'e</strong> (Δ<em>r</em> = −0,055), açıklanan varyans <em>R</em>² ise <strong>%22,7'den %17,8'e</strong> gerilemektedir; iç tutarlılık ise neredeyse değişmemektedir (α = 0,854 → 0,847). Ayrıca S15–S16 dışındaki 19 FOMO maddesinin <strong>16'sı</strong> Westside toplam puanıyla (<em>p</em> &lt; 0,05; öne çıkanlar: S18 <em>r</em> = 0,389, S12 <em>r</em> = 0,361, S17 <em>r</em> = 0,313, S21 <em>r</em> = 0,309) ve 209 ikili madde çiftinin <strong>112'si (%53,6)</strong> anlamlı pozitif ilişki göstermektedir. Dolayısıyla S15 ve S16 toplam korelasyona kısmi bir katkı sağlasa da FOMO–sınav kaygısı ilişkisi <strong>yalnızca bu iki maddeden kaynaklanmamaktadır</strong>.
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Duyarlılık Modeli (Ortak Örneklem N = 308 • S26 Ters Kodlu)</th>
+                <th class="num-cell">Madde</th>
+                <th class="num-cell">Cronbach α</th>
+                <th class="num-cell">Pearson r</th>
+                <th class="num-cell">Spearman r<sub>s</sub></th>
+                <th class="num-cell">R²</th>
+                <th class="num-cell">F(1, 306)</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tam Ölçek (S6–S26, S26 ters)</strong></td>
+                <td class="num-cell">21</td>
+                <td class="num-cell">0,854</td>
+                <td class="num-cell"><strong>0,476</strong></td>
+                <td class="num-cell">0,450</td>
+                <td class="num-cell"><strong>%22,7</strong></td>
+                <td class="num-cell">89,875</td>
+                <td><span class="badge badge-sig">p &lt; 0,001 • Ana Model</span></td>
+              </tr>
+              <tr>
+                <td><strong>Duyarlılık Modeli (S15 ve S16 Hariç)</strong></td>
+                <td class="num-cell">19</td>
+                <td class="num-cell">0,847</td>
+                <td class="num-cell"><strong>0,421</strong></td>
+                <td class="num-cell">0,407</td>
+                <td class="num-cell"><strong>%17,8</strong></td>
+                <td class="num-cell">66,082</td>
+                <td><span class="badge badge-sig">p &lt; 0,001 • İlişki Korunuyor</span></td>
+              </tr>
+              <tr>
+                <td>Sadece S15 + S16 Toplamı (Referans)</td>
+                <td class="num-cell">2</td>
+                <td class="num-cell">0,764</td>
+                <td class="num-cell">0,539</td>
+                <td class="num-cell">0,525</td>
+                <td class="num-cell">%29,0</td>
+                <td class="num-cell">125,030</td>
+                <td><span class="badge badge-warn">Kısmi Örtüşme Katkısı</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
